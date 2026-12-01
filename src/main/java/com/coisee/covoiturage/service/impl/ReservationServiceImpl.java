@@ -28,6 +28,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 
 @Service
@@ -217,6 +218,9 @@ public class ReservationServiceImpl implements ReservationService {
                 reservationId, passagerId, trajet.getId());
 
     }
+
+
+
 
 
 }

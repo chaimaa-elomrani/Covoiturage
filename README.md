@@ -37,7 +37,8 @@ Le code est organisé en couches sous `src/main/java/com/coisee/covoiturage` :
 
 - JDK 17 ou supérieur
 - Docker avec Docker Compose
-- Le port PostgreSQL `5432` disponible (ou définir `DB_PORT`)
+- Le port PostgreSQL `5433` disponible (ou définir `DB_PORT`)
+- Le port API `8081` disponible (ou définir `SERVER_PORT`)
 
 ## Démarrage en local
 
@@ -75,8 +76,8 @@ Les données sont conservées dans le volume Docker `postgres_data`. Ne pas util
 
 Quand l’application est démarrée :
 
-- Swagger UI : <http://localhost:8080/swagger-ui.html>
-- Document OpenAPI JSON : <http://localhost:8080/api-docs>
+- Swagger UI : <http://localhost:8081/swagger-ui.html>
+- Document OpenAPI JSON : <http://localhost:8081/api-docs>
 
 ## Endpoints
 
@@ -159,7 +160,7 @@ Exécuter les tests avec :
 ./mvnw test
 ```
 
-Les tests unitaires des services Trajet et Réservation sont en cours de préparation ; compléter cette couverture reste une étape de livraison.
+Les tests utilisent H2 en mémoire avec le profil `test` ; ils ne dépendent pas du conteneur PostgreSQL ni des identifiants locaux. Les tests unitaires couvrent les règles métier des services Trajet et Réservation.
 
 ## Livrables de démonstration
 

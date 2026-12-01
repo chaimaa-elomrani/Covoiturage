@@ -9,6 +9,8 @@ public interface ConducteurRepository extends JpaRepository<Conducteur, Long> {
 
     boolean  existsByEmailIgnoreCase(String email);
 
+    java.util.Optional<Conducteur> findByEmailIgnoreCase(String email);
+
     boolean existsByNumeroPermisIgnoreCase(String numeroPermis);
 
     boolean existsByEmailIgnoreCaseAndIdNot(String email, Long id);

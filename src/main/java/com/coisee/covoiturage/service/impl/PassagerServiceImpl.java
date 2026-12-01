@@ -1,5 +1,6 @@
 package com.coisee.covoiturage.service.impl;
 
+import com.coisee.covoiturage.entity.Reservation;
 import com.coisee.covoiturage.service.PassagerService;
 import com.coisee.covoiturage.dto.passager.PassagerRequest;
 import com.coisee.covoiturage.dto.passager.PassagerResponse;
@@ -12,9 +13,11 @@ import com.coisee.covoiturage.repository.PassagerRepository;
 import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -90,4 +93,6 @@ public class PassagerServiceImpl implements PassagerService{
         log.info("Profil passager modifié : passagerId={}", id);
         return passagerMapper.toResponse(updatedPassager);
     }
+
+
 }
